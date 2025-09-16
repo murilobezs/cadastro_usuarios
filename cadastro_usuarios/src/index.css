@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  width: 100vw;
+  font-family: 'Orbitron', monospace;
+  background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #1a1a2e 100%);
+  background-size: 300% 300%;
+  animation: gradientShift 15s ease infinite;
+  overflow-x: hidden;
+}
+
+/* Animated background gradient */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating particles effect */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, rgba(0, 212, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(124, 58, 237, 0.3), transparent),
+    radial-gradient(1px 1px at 90px 40px, rgba(255, 0, 110, 0.3), transparent);
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  animation: float 20s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) translateX(0px); }
+  50% { transform: translateY(-10px) translateX(10px); }
+  100% { transform: translateY(0px) translateX(0px); }
+}
+
+/* Glass morphism utility classes */
+@layer utilities {
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-card {
+    background: linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.1) 0%, 
+      rgba(255, 255, 255, 0.05) 100%);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .neon-glow-blue {
+    box-shadow: 
+      0 0 20px rgba(0, 212, 255, 0.5),
+      0 0 40px rgba(0, 212, 255, 0.3),
+      0 0 60px rgba(0, 212, 255, 0.1);
+  }
+
+  .neon-glow-purple {
+    box-shadow: 
+      0 0 20px rgba(124, 58, 237, 0.5),
+      0 0 40px rgba(124, 58, 237, 0.3),
+      0 0 60px rgba(124, 58, 237, 0.1);
+  }
+
+  .neon-glow-red {
+    box-shadow: 
+      0 0 20px rgba(239, 68, 68, 0.5),
+      0 0 40px rgba(239, 68, 68, 0.3),
+      0 0 60px rgba(239, 68, 68, 0.1);
+  }
+
+  .cyber-grid {
+    background-image: 
+      linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .holographic {
+    background: linear-gradient(45deg, 
+      transparent 30%, 
+      rgba(0, 212, 255, 0.2) 50%, 
+      transparent 70%);
+    background-size: 200% 200%;
+    animation: shimmer 3s linear infinite;
+  }
+}
+
+/* Cyber spinner controls for number inputs */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+  width: 20px;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(124, 58, 237, 0.2));
+  border-left: 1px solid rgba(0, 212, 255, 0.3);
+  cursor: pointer;
+  position: relative;
+  border-radius: 0 12px 12px 0;
+  transition: all 0.3s ease;
+}
+
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  opacity: 1;
+  width: 20px;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(124, 58, 237, 0.15));
+  border-left: 1px solid rgba(0, 212, 255, 0.3);
+  cursor: pointer;
+  position: relative;
+  border-radius: 0 12px 12px 0;
+  transition: all 0.3s ease;
+}
+
+input[type="number"]::-webkit-inner-spin-button:hover {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.4), rgba(124, 58, 237, 0.4));
+  box-shadow: inset 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+input[type="number"]::-webkit-inner-spin-button:active {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.6), rgba(124, 58, 237, 0.6));
+}
+
+/* Firefox spinner styling */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Custom cyber spinner buttons */
+.cyber-number-input {
+  position: relative;
+}
+
+.cyber-number-input::after {
+  content: '▲';
+  position: absolute;
+  right: 8px;
+  top: 25%;
+  transform: translateY(-50%);
+  color: rgba(0, 212, 255, 0.8);
+  font-size: 10px;
+  font-weight: bold;
+  pointer-events: none;
+  z-index: 10;
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.6);
+  animation: cyber-glow-blue 2s ease-in-out infinite alternate;
+}
+
+.cyber-number-input::before {
+  content: '▼';
+  position: absolute;
+  right: 8px;
+  top: 75%;
+  transform: translateY(-50%);
+  color: rgba(124, 58, 237, 0.8);
+  font-size: 10px;
+  font-weight: bold;
+  pointer-events: none;
+  z-index: 10;
+  text-shadow: 0 0 8px rgba(124, 58, 237, 0.6);
+  animation: cyber-glow-purple 2s ease-in-out infinite alternate;
+}
+
+.cyber-number-input:hover::after {
+  color: rgba(0, 212, 255, 1);
+  text-shadow: 0 0 15px rgba(0, 212, 255, 0.9);
+  transform: translateY(-50%) scale(1.2);
+}
+
+.cyber-number-input:hover::before {
+  color: rgba(124, 58, 237, 1);
+  text-shadow: 0 0 15px rgba(124, 58, 237, 0.9);
+  transform: translateY(-50%) scale(1.2);
+}
+
+.cyber-number-input input:focus::after,
+.cyber-number-input input:focus::before {
+  animation-duration: 0.5s;
+}
+
+@keyframes cyber-glow-blue {
+  0% { text-shadow: 0 0 8px rgba(0, 212, 255, 0.6); }
+  100% { text-shadow: 0 0 15px rgba(0, 212, 255, 0.9), 0 0 25px rgba(0, 212, 255, 0.4); }
+}
+
+@keyframes cyber-glow-purple {
+  0% { text-shadow: 0 0 8px rgba(124, 58, 237, 0.6); }
+  100% { text-shadow: 0 0 15px rgba(124, 58, 237, 0.9), 0 0 25px rgba(124, 58, 237, 0.4); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
