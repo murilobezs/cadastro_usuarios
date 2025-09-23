@@ -1,8 +1,8 @@
-# istema de Cadastro de Usuários - Frontend
+# Sistema de Cadastro de Usuários - Frontend
 
 ## Sobre
 
-Este é um sistema moderno de cadastro de usuários desenvolvido com React e um design futurista inspirado em temas cyberpunk. O frontend oferece uma interface elegante e interativa para gerenciar usuários com operações CRUD completas.
+sistema de cadastro de usuários desenvolvido com React e tailwind CSS. Feito com o professor Anderson Vanin na matéria Sistemas Web II.
 
 
 ## Tecnologias
