@@ -84,4 +84,3 @@ O frontend se comunica com uma API REST através do Axios:
 
 ---
 
-*Este projeto demonstra o uso de tecnologias modernas do React com um design inovador e experiência de usuário excepcional.*
