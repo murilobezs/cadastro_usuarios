@@ -8,8 +8,8 @@ sistema de cadastro de usuários desenvolvido com React e tailwind CSS. Feito co
 ## Tecnologias
 
 ### Framework
-- **React 19.1.1**: Framework principal para construção da interface
-- **Vite 7.1.2**: Build tool moderna e rápida para desenvolvimento
+- **React**: Framework principal para construção da interface
+- **Vite**: Build tool moderna e rápida para desenvolvimento
 
 ### Estilização
 - **Tailwind CSS 3.4.17**: Framework CSS utility-first para estilização rápida
